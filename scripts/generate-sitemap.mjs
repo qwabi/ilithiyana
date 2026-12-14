@@ -26,7 +26,6 @@ const COMPETITOR_ROUTES = competitorSlugs.flatMap((slug) => [
 const PUBLIC_ROUTES = [
   '/',
   '/about',
-  '/apply-now',
   '/contact',
   '/career-guidance',
   '/alternatives',
@@ -39,7 +38,6 @@ const PUBLIC_ROUTES = [
 
 const PRIORITY_MAP = {
   '/': '1.0',
-  '/apply-now': '0.9',
   '/about': '0.9',
   '/contact': '0.8',
   '/career-guidance': '0.8',
