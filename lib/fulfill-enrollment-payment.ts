@@ -13,6 +13,7 @@ import {
   normalizeSubjectIds,
   subjectIdsToTutoringNames,
 } from '@/lib/curriculum/learner-subjects';
+import { notifyOwner } from '@/lib/whatsapp';
 
 export type FulfillPaymentResult =
   | { ok: true; alreadyPaid?: boolean; applicationId?: string }
@@ -88,6 +89,11 @@ export async function fulfillPaidEnrollmentLead(
       };
     }
   }
+
+  await notifyOwner(
+    `Ilithiyana: enrollment marked paid for ${payload.learner_first_name ?? lead.learner_first_name}. Check the money arrived in PayFast.`,
+    `ilithiyana-paid:${leadId}`,
+  );
 
   const parentEmail = String(payload.parent_email ?? lead.parent_email);
   const parentName = String(payload.parent_first_name ?? 'Parent');

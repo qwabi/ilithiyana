@@ -3,6 +3,7 @@ import { provisionParentAccount } from '@/lib/parent-auth';
 import { mergeCompletedSteps } from '@/lib/onboarding/steps';
 import { onboardingStartSchema } from '@/lib/onboarding/validations';
 import { createServiceClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import { notifyOwner } from '@/lib/whatsapp';
 
 export const runtime = 'nodejs';
 
@@ -130,6 +131,11 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+
+  await notifyOwner(
+    `Ilithiyana: new parent sign-up started\n${data.parentFirstName} ${data.parentLastName}\n${data.parentPhone}`,
+    `ilithiyana-start:${row.id}`,
+  );
 
   return NextResponse.json({
     sessionId: row.id,
